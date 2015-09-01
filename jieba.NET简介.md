@@ -18,9 +18,16 @@ jieba.NET是[jieba中文分词](https://github.com/fxsjy/jieba)的.NET版本。
 * 采用了动态规划查找最大概率路径, 找出基于词频的最大切分组合
 * 对于未登录词，采用了基于汉字成词能力的[HMM模型](http://yanyiwu.com/work/2014/04/07/hmm-segment-xiangjie.html)，使用了Viterbi算法
 
-## 安装
+## 安装和配置
 
-当前版本基于.NET Framework 4.5。暂不支持NuGet方式安装，须手动引用项目或程序集。
+当前版本基于.NET Framework 4.5。暂不支持NuGet方式安装，须手动引用项目或程序集。在app.config或web.config中添加两个配置项：
+
+```xml
+<appSettings>
+    <add key="MainDictFile" value="Resources\dict.txt" />
+    <add key="ProbEmitFile" value="Resources\prob_emit.txt" />
+</appSettings>
+```
 
 ## 主要功能
 
