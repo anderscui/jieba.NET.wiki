@@ -31,31 +31,57 @@ jieba.NET是[jieba中文分词](https://github.com/fxsjy/jieba)的.NET版本。
 
 代码示例
 
-        var segmenter = new JiebaSegmenter();
-        var segments = segmenter.Cut("我来到北京清华大学", cutAll: true);
-        Console.WriteLine("【全模式】：{0}", string.Join("/ ", segments));
+```c#
+var segmenter = new JiebaSegmenter();
+var segments = segmenter.Cut("我来到北京清华大学", cutAll: true);
+Console.WriteLine("【全模式】：{0}", string.Join("/ ", segments));
 
-        segments = segmenter.Cut("我来到北京清华大学");  // 默认为精确模式
-        Console.WriteLine("【精确模式】：{0}", string.Join("/ ", segments));
+segments = segmenter.Cut("我来到北京清华大学");  // 默认为精确模式
+Console.WriteLine("【精确模式】：{0}", string.Join("/ ", segments));
 
-        segments = segmenter.Cut("他来到了网易杭研大厦");  // 默认为精确模式，同时也使用HMM模型
-        Console.WriteLine("【新词识别】：{0}", string.Join(", ", segments));
+segments = segmenter.Cut("他来到了网易杭研大厦");  // 默认为精确模式，同时也使用HMM模型
+Console.WriteLine("【新词识别】：{0}", string.Join(", ", segments));
 
-        segments = segmenter.CutForSearch("小明硕士毕业于中国科学院计算所，后在日本京都大学深造"); // 搜索引擎模式
-        Console.WriteLine("【搜索引擎模式】：{0}", string.Join(", ", segments));
+segments = segmenter.CutForSearch("小明硕士毕业于中国科学院计算所，后在日本京都大学深造"); // 搜索引擎模式
+Console.WriteLine("【搜索引擎模式】：{0}", string.Join(", ", segments));
+```
 
 输出
 
-    【全模式】：我/ 来到/ 北京/ 清华/ 清华大学/ 华大/ 大学
-    【精确模式】：我/ 来到/ 北京/ 清华大学
-    【新词识别】：他, 来到, 了, 网易, 杭研, 大厦
-    【搜索引擎模式】：小明, 硕士, 毕业, 于, 中国, 科学, 学院, 科学院, 中国科学院, 计算, 计算所, ，, 后, 在, 日本, 京都, 大学, 日本京都大学, 深造
+```
+【全模式】：我/ 来到/ 北京/ 清华/ 清华大学/ 华大/ 大学
+【精确模式】：我/ 来到/ 北京/ 清华大学
+【新词识别】：他, 来到, 了, 网易, 杭研, 大厦
+【搜索引擎模式】：小明, 硕士, 毕业, 于, 中国, 科学, 学院, 科学院, 中国科学院, 计算, 计算所, ，, 后, 在, 日本, 京都, 大学, 日本京都大学, 深造
+```
 
 
 ### 2. 添加自定义词典
-    - 
-3. 关键词提取
-4. 词性标注
-5. 并行分词
-6. Tokenize：返回词语在原文的起止位置
-7. 命令行分词
+
+#### 加载词典
+
+* 开发者可以指定自己自定义的词典，以便包含 jieba 词库里没有的词。虽然 jieba 有新词识别能力，但是自行添加新词可以保证更高的正确率
+* `JiebaSegmenter.LoadUserDict("user_dict_file_path")`
+* 词典格式与主词典格式相同，即一行包含：词、词频（可省略）、词性（可省略），用空格隔开
+* 词频省略时，分词器将使用自动计算出的词频保证该词被分出
+
+如
+
+```
+创新办 3 i
+云计算 5
+凱特琳 nz
+台中
+机器学习 3
+```
+
+#### 调整词典
+
+* 使用`JiebaSegmenter.AddWord(word, freq=0, tag=null)`可添加一个新词，或调整已知词的词频；若`freq`为非正数，则使用自动计算出的词频
+* 使用`JiebaSegmenter.DeleteWord(word)`可移除一个词，使其不能被分出来
+
+### 3. 关键词提取（暂未实现）
+### 4. 词性标注（暂未实现）
+### 5. 并行分词（暂未实现）
+### 6. Tokenize：返回词语在原文的起止位置（暂未实现）
+### 7. 命令行分词（暂未实现）
