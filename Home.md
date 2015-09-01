@@ -1,7 +1,6 @@
-jieba.NET是“结巴”中文分词的.NET版本。
+jieba.NET是[jieba中文分词](https://github.com/fxsjy/jieba)的.NET版本。
 
 当前版本是初始版本，目标是提供与jieba一致的功能与接口，但以后可能会在jieba基础上提供其它扩展功能。
-
 ## 特点
 
 * 支持三种分词模式：
