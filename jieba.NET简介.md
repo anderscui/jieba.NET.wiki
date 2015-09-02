@@ -47,13 +47,13 @@ segments = segmenter.Cut("我来到北京清华大学");  // 默认为精确模�
 Console.WriteLine("【精确模式】：{0}", string.Join("/ ", segments));
 
 segments = segmenter.Cut("他来到了网易杭研大厦");  // 默认为精确模式，同时也使用HMM模型
-Console.WriteLine("【新词识别】：{0}", string.Join(", ", segments));
+Console.WriteLine("【新词识别】：{0}", string.Join("/ ", segments));
 
 segments = segmenter.CutForSearch("小明硕士毕业于中国科学院计算所，后在日本京都大学深造"); // 搜索引擎模式
-Console.WriteLine("【搜索引擎模式】：{0}", string.Join(", ", segments));
+Console.WriteLine("【搜索引擎模式】：{0}", string.Join("/ ", segments));
 
 segments = segmenter.Cut("结过婚的和尚未结过婚的");
-Console.WriteLine("【歧义消除】：{0}", string.Join(", ", segments));
+Console.WriteLine("【歧义消除】：{0}", string.Join("/ ", segments));
 ```
 
 输出
@@ -61,9 +61,9 @@ Console.WriteLine("【歧义消除】：{0}", string.Join(", ", segments));
 ```
 【全模式】：我/ 来到/ 北京/ 清华/ 清华大学/ 华大/ 大学
 【精确模式】：我/ 来到/ 北京/ 清华大学
-【新词识别】：他, 来到, 了, 网易, 杭研, 大厦
-【搜索引擎模式】：小明, 硕士, 毕业, 于, 中国, 科学, 学院, 科学院, 中国科学院, 计算, 计算所, ，, 后, 在, 日本, 京都, 大学, 日本京都大学, 深造
-【歧义消除】：结过婚, 的, 和, 尚未, 结过婚, 的
+【新词识别】：他/ 来到/ 了/ 网易/ 杭研/ 大厦
+【搜索引擎模式】：小明/ 硕士/ 毕业/ 于/ 中国/ 科学/ 学院/ 科学院/ 中国科学院/ 计算/ 计算所/ ，/ 后/ 在/ 日本/ 京都/ 大学/ 日本京都大学/ 深造
+【歧义消除】：结过婚/ 的/ 和/ 尚未/ 结过婚/ 的
 ```
 
 
