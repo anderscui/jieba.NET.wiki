@@ -51,6 +51,9 @@ Console.WriteLine("【新词识别】：{0}", string.Join(", ", segments));
 
 segments = segmenter.CutForSearch("小明硕士毕业于中国科学院计算所，后在日本京都大学深造"); // 搜索引擎模式
 Console.WriteLine("【搜索引擎模式】：{0}", string.Join(", ", segments));
+
+segments = segmenter.Cut("结过婚的和尚未结过婚的");
+Console.WriteLine("【歧义消除】：{0}", string.Join(", ", segments));
 ```
 
 输出
@@ -60,6 +63,7 @@ Console.WriteLine("【搜索引擎模式】：{0}", string.Join(", ", segments))
 【精确模式】：我/ 来到/ 北京/ 清华大学
 【新词识别】：他, 来到, 了, 网易, 杭研, 大厦
 【搜索引擎模式】：小明, 硕士, 毕业, 于, 中国, 科学, 学院, 科学院, 中国科学院, 计算, 计算所, ，, 后, 在, 日本, 京都, 大学, 日本京都大学, 深造
+【歧义消除】：结过婚, 的, 和, 尚未, 结过婚, 的
 ```
 
 
@@ -90,5 +94,26 @@ Console.WriteLine("【搜索引擎模式】：{0}", string.Join(", ", segments))
 ### 3. 关键词提取（暂未实现）
 ### 4. 词性标注（暂未实现）
 ### 5. 并行分词（暂未实现）
-### 6. Tokenize：返回词语在原文的起止位置（暂未实现）
+### 6. Tokenize：返回词语在原文的起止位置
+
+* 默认模式
+
+```c#
+var segmenter = new JiebaSegmenter();
+var s = "永和服装饰品有限公司";
+var tokens = segmenter.Tokenize(s);
+foreach (var token in tokens)
+{
+    Console.WriteLine("word {0,-12} start: {1,-3} end: {2,-3}", token.Word, token.StartIndex, token.EndIndex);
+}
+```
+
+```
+word 永和           start: 0   end: 2  
+word 服装           start: 2   end: 4  
+word 饰品           start: 4   end: 6  
+word 有限公司         start: 6   end: 10 
+```
+
+
 ### 7. 命令行分词（暂未实现）
