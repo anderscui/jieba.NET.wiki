@@ -110,8 +110,7 @@ Console.WriteLine(string.Join(" ", tokens.Select(token => string.Format("{0}/{1}
 一团/m 硕大无朋/i 的/uj 高能/n 离子/n 云/ns ，/x 在/p 遥远/a 而/c 神秘/a 的/uj 太空/n 中/f 迅疾/z 地/uv 飘移/v
 ```
 
-### 5. 并行分词（暂未实现）
-### 6. Tokenize：返回词语在原文的起止位置
+### 5. Tokenize：返回词语在原文的起止位置
 
 * 默认模式
 
@@ -152,5 +151,7 @@ word 有限           start: 6   end: 8
 word 公司           start: 8   end: 10 
 word 有限公司         start: 6   end: 10 
 ```
+
+### 6. 并行分词（暂未实现）
 
 ### 7. 命令行分词（暂未实现）
