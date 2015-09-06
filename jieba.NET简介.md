@@ -91,7 +91,13 @@ Console.WriteLine("【歧义消除】：{0}", string.Join("/ ", segments));
 * 使用`JiebaSegmenter.AddWord(word, freq=0, tag=null)`可添加一个新词，或调整已知词的词频；若`freq`不是正整数，则使用自动计算出的词频
 * 使用`JiebaSegmenter.DeleteWord(word)`可移除一个词，使其不能被分出来
 
-### 3. 关键词提取（暂未实现）
+### 3. 关键词提取
+
+#### 基于TF-IDF算法的关键词抽取
+
+* `JiebaNet.Analyser.TfidfExtractor.ExtractTags(string text, int count = 20, IEnumerable<string> allowPos = null)`可从指定文本中抽取出关键词。
+* 关键词抽取基于逆向文件频率（IDF），组件内置一个IDF语料库，可以配置为其它自定义的语料库。
+* 关键词抽取会过滤停用词（Stop Words），组件内置一个极小的语料库，建议根据需要配置为其它自定义的语料库。
 
 ### 4. 词性标注
 
@@ -153,5 +159,3 @@ word 有限公司         start: 6   end: 10
 ```
 
 ### 6. 并行分词（暂未实现）
-
-### 7. 命令行分词（暂未实现）
