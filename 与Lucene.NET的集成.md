@@ -1,3 +1,7 @@
+## 了解Lucene.NET的基本用法
+
+* http://www.codeproject.com/Articles/320219/Lucene-Net-ultra-fast-search-for-MVC-or-WebForms?msg=4643090#xx4643090xx
+
 ## 了解自定义Tokenizer和Analyzer
 
 * http://www.codeproject.com/Articles/32201/Lucene-Net-Custom-Synonym-Analyzer
