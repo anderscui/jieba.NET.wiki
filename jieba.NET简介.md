@@ -179,3 +179,7 @@ word 有限公司         start: 6   end: 10
 ```
 
 ### 6. 并行分词（暂未实现）
+
+### 7. 与Lucene.NET的集成
+
+jiebaForLuceneNet项目提供了与Lucene.NET的简单集成，更多信息请看：[jiebaForLuceneNet](https://github.com/anderscui/jiebaForLuceneNet/wiki/%E4%B8%8ELucene.NET%E7%9A%84%E9%9B%86%E6%88%90)
