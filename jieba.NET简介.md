@@ -20,7 +20,7 @@ jieba.NET是[jieba中文分词](https://github.com/fxsjy/jieba)的.NET版本。
 
 ## 安装和配置
 
-当前版本基于.NET Framework 4.5，支持NuGet方式安装：
+当前版本基于.NET Framework 4.5，可以手动引用项目，也可以通过NuGet添加引用：
 
 ```shell
 PM> Install-Package jieba.NET
@@ -86,7 +86,7 @@ Console.WriteLine("【歧义消除】：{0}", string.Join("/ ", segments));
 
 #### 加载词典
 
-* 开发者可以指定自己自定义的词典，以便包含jieba词库里没有的词。虽然jieba有新词识别能力，但是自行添加新词可以保证更高的正确率
+* 开发者可以指定自定义的词典，以便包含jieba词库里没有的词。虽然jieba有新词识别能力，但是自行添加新词可以保证更高的正确率
 * `JiebaSegmenter.LoadUserDict("user_dict_file_path")`
 * 词典格式与主词典格式相同，即一行包含：词、词频（可省略）、词性（可省略），用空格隔开
 * 词频省略时，分词器将使用自动计算出的词频保证该词被分出
