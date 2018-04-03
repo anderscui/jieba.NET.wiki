@@ -32,7 +32,7 @@ PM> Install-Package jieba.NET
 
 ```xml
   <appSettings>
-    <add key="JiebaConfigFileDir" value="C:\Users\weijian.li\AppData\Roaming\Excel催化剂\jieba" />
+    <add key="JiebaConfigFileDir" value="自定义的文件夹路径" />
   </appSettings>
 ```
 
