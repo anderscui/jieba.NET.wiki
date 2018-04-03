@@ -31,19 +31,9 @@ PM> Install-Package jieba.NET
 安装之后，在packages\jieba.NET目录下可以看到Resources目录，这里面是jieba.NET运行所需的词典及其它数据文件，最简单的配置方法是将整个Resources目录拷贝到程序集所在目录，这样jieba.NET会使用内置的默认配置值。如果希望将这些文件放在其它位置，则要在app.config或web.config中添加如下的配置项：
 
 ```xml
-<appSettings>
-    <add key="MainDictFile" value="Resources\dict.txt" />
-    <add key="ProbTransFile" value="Resources\prob_trans.json" />
-    <add key="ProbEmitFile" value="Resources\prob_emit.json" />
-
-    <add key="PosProbStartFile" value="Resources\pos_prob_start.json" />
-    <add key="PosProbTransFile" value="Resources\pos_prob_trans.json" />
-    <add key="PosProbEmitFile" value="Resources\pos_prob_emit.json" />
-    <add key="CharStateTabFile" value="Resources\char_state_tab.json" />
-
-    <add key="StopWordsFile" value="Resources\stopwords.txt" />
-    <add key="IdfFile" value="Resources\idf.txt" />
-</appSettings>
+  <appSettings>
+    <add key="JiebaConfigFileDir" value="C:\Users\weijian.li\AppData\Roaming\Excel催化剂\jieba" />
+  </appSettings>
 ```
 
 ## 主要功能
